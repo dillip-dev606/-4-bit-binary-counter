@@ -1,0 +1,59 @@
+const int ledPins[4] = {3,4,5,6};
+
+const int incButton = 1;
+const int decButton = 2;
+
+int counter = 0;
+
+void setup() {
+
+  for (int i = 0; i < 4; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+
+  pinMode(incButton, INPUT_PULLUP);
+  pinMode(decButton, INPUT_PULLUP);
+
+  Serial.begin(9600);
+
+  updateLEDs();
+}
+
+void loop() {
+
+  // Increment button
+  if (digitalRead(incButton) == LOW) {
+
+    counter++;
+
+    if (counter > 15)
+      counter = 0;
+
+    updateLEDs();
+
+    delay(200);
+  }
+
+  // Decrement button
+  if (digitalRead(decButton) == LOW) {
+
+    counter--;
+
+    if (counter < 0)
+      counter = 15;
+
+    updateLEDs();
+
+    delay(200);
+  }
+}
+
+void updateLEDs() {
+
+  for (int i = 0; i < 4; i++) {
+
+    digitalWrite(ledPins[i], (counter >> i) & 1);
+  }
+
+  Serial.println(counter);
+}
